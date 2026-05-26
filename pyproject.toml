@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "indextts-cli"
+version = "0.1.3"
+description = "IndexTTS2 CLI wrapper with vendored source fetched at build time"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies", "optional-dependencies"]
+
+[project.scripts]
+indextts = "indextts_cli.cli2:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["vendor_deps/requirements.txt"] }
+
+[tool.setuptools.dynamic.optional-dependencies]
+webui = { file = ["vendor_deps/requirements-webui.txt"] }
+deepspeed = { file = ["vendor_deps/requirements-deepspeed.txt"] }
+
+
+[tool.setuptools.packages.find]
+where = ["src"]

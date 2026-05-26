@@ -1,0 +1,10 @@
+/.idea/
+/.venv/
+/dist/
+/build/
+*.egg-info/
+/vendor/
+/src/indextts/
+/src/indextts_cli.egg-info/
+/checkpoints/
+/vendor_deps/
