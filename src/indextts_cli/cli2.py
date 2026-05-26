@@ -59,7 +59,7 @@ def main() -> None:
     )
 
     parser.add_argument("--verbose", action="store_true", default=False, help="Enable verbose mode")
-    parser.add_argument("--model_dir", type=str, default="./checkpoints", help="Model checkpoints directory")
+    parser.add_argument("--model_dir", type=str, default="~/.data/checkpoints", help="Model checkpoints directory")
     parser.add_argument("--fp16", action="store_true", default=False, help="Use FP16 for inference if available")
     parser.add_argument("--deepspeed", action="store_true", default=False, help="Use DeepSpeed to accelerate if available")
     parser.add_argument("--cuda_kernel", action="store_true", default=False, help="Use CUDA kernel for inference if available")
@@ -106,7 +106,7 @@ def main() -> None:
     parser.add_argument("--emo_audio_prompt", type=str, default=None, help="Emotion reference audio (mode=1)")
     parser.add_argument("--emo_weight", "--emo_alpha", dest="emo_alpha", type=float, default=0.65, help="Emotion weight (0..1)")
     parser.add_argument("--emo_text", type=str, default=None, help="Emotion description text (mode=3; empty => use main text)")
-    parser.add_argument("--emo_random", "--use_random", dest="use_random", action="store_true", default=False, help="Random emotion sampling")
+    parser.add_argument("--emo_random", "--use_random", dest="use_random", action="store_true", default=True, help="Random emotion sampling")
     parser.add_argument(
         "--emo_vector",
         type=float,
